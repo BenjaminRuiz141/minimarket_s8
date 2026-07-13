@@ -1,0 +1,165 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d",
+		"name": "Minimarket Plus - HATEOAS Tests",
+		"description": "Colección para verificar la integración de HATEOAS y OpenAPI en el proyecto Minimarket Plus.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "ProductoController",
+			"item": [
+				{
+					"name": "Listar Productos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/productos",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "productos"]
+						},
+						"description": "Verifica que devuelve CollectionModel con self-link y que cada producto tiene links a 'self', 'productos' y 'agregar-carrito'."
+					},
+					"response": []
+				},
+				{
+					"name": "Agregar Producto",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nombre\": \"Galletas\",\n  \"precio\": 2.0,\n  \"stock\": 30,\n  \"categoria\": {\n    \"id\": 2\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/productos",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "productos"]
+						},
+						"description": "Crea un nuevo producto en el sistema."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "CarritoController",
+			"item": [
+				{
+					"name": "Listar Carritos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/carrito",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "carrito"]
+						},
+						"description": "Verifica que devuelve CollectionModel con self-link y que cada carrito tiene links a 'self', 'carrito' y 'productos'."
+					},
+					"response": []
+				},
+				{
+					"name": "Agregar Producto al Carrito",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"usuario\": {\n    \"id\": 2\n  },\n  \"producto\": {\n    \"id\": 1\n  },\n  \"cantidad\": 3\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/carrito",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "carrito"]
+						},
+						"description": "Agrega un producto al carrito de compras."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "InventarioController",
+			"item": [
+				{
+					"name": "Listar Inventario",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventario",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventario"]
+						},
+						"description": "Verifica que devuelve CollectionModel con self-link y que cada registro tiene links a 'self', 'inventario' y 'producto'."
+					},
+					"response": []
+				},
+				{
+					"name": "Registrar Movimiento",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"producto\": {\n    \"id\": 1\n  },\n  \"cantidad\": 50,\n  \"tipoMovimiento\": \"ENTRADA\",\n  \"fechaMovimiento\": \"2026-07-13\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/inventario",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventario"]
+						},
+						"description": "Registra un nuevo movimiento de inventario."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "UsuarioController",
+			"item": [
+				{
+					"name": "Listar Usuarios",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "usuarios"]
+						},
+						"description": "Verifica que devuelve CollectionModel con self-link y que cada usuario tiene links a 'self', 'usuarios' y 'carritos'."
+					},
+					"response": []
+				},
+				{
+					"name": "Agregar Usuario",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"nuevo_usuario\",\n  \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/usuarios",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "usuarios"]
+						},
+						"description": "Crea un nuevo usuario en el sistema."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
